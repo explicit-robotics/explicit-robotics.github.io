@@ -32,7 +32,7 @@ napoleon_numpy_docstring = True
 # [REF] https://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_numpy.html#example-numpy
 
 # templates_path = ['_templates']
-# exclude_patterns = []
+exclude_patterns = ["exp_theory/*"]  # Theory section is under construction
 primary_domain = 'mat'
 
 add_module_names = False

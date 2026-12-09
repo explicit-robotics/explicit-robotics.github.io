@@ -1,6 +1,6 @@
-===================================
-Getting Started (for Students)
-===================================
+===============
+Getting Started
+===============
 
 .. contents:: Table of Contents
    :local:

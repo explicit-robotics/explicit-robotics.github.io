@@ -36,15 +36,6 @@ Welcome to Exp[licit]-robotics!
    2D_robot
    3D_robot
 
-==================
-
-.. toctree::
-   :maxdepth: 2
-   :caption: Theory
-
-   exp_theory/product_of_exponentials_formula
-   exp_theory/DH_method_and_comparison_with_exp
-
 ..
    .. toctree::
    :maxdepth: 2
