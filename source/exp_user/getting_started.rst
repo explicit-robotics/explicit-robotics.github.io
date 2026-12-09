@@ -36,7 +36,8 @@ Option B: Python on your computer
 
 	git clone https://github.com/explicit-robotics/Explicit-py.git
 	cd Explicit-py
-	pip install -e ".[symbolic]"
+	python -m pip install --upgrade pip
+	python -m pip install -e ".[symbolic]"
 
 	# test your installation: a window with a swinging double pendulum opens
 	python examples/main_double_pendulum.py

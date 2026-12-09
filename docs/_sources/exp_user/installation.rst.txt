@@ -41,7 +41,8 @@ To clone our `Exp[licit]-py repository`_ and install it, run:
 
 	git clone https://github.com/explicit-robotics/Explicit-py.git [SET_UP_YOUR_DIRECTORY]
 	cd [SET_UP_YOUR_DIRECTORY]
-	pip install -e ".[symbolic]"
+	python -m pip install --upgrade pip
+	python -m pip install -e ".[symbolic]"
 
 You can also install it directly, without cloning:
 
