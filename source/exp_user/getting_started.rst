@@ -163,8 +163,6 @@ Conventions
 * The hybrid Jacobian maps :math:`\dot{q}` to the velocity of the point and the angular velocity, both
   expressed in the fixed frame :math:`\{S\}`.
 * Gravity acts along :math:`-z` (3D robots) or :math:`-y` (2D robots).
-* In MATLAB, write the center of mass with double quotes, ``"COM"``. Single quotes (``'COM'``) are read
-  as a 3-element vector.
 
 Examples
 ========
