@@ -1,6 +1,6 @@
-==============
+===============
 KUKA LBR iiwa 7
-==============
+===============
 
 The `Kuka LBR iiwa 7`_ is a kinematically redundant robot with 7 DOF. The links and the fixed base of the robot are shown below.
 
@@ -182,7 +182,7 @@ The links and the fixed basis of the robot are shown below:
 
 
 Example Exp[licit]-MATLAB
-=========
+=========================
 To construct a KUKA LBR iiwa 7 in *Exp[licit]*-MATLAB, run the following code:
 
 .. code-block:: MATLAB
@@ -203,3 +203,26 @@ The output figure should look like this:
 	:width: 600		  
 
 An example application for the KUKA LBR iiwa 7 can be found under `/examples/main_iiwa7.m`.
+
+Example Exp[licit]-py
+=====================
+To construct the same robot in *Exp[licit]*-py, run the following code:
+
+.. code-block:: python
+
+  import explicit as ex
+
+  # Construct the robot object, with high visual quality ("low" draws faster)
+  robot = ex.iiwa7(quality="high")
+  robot.init()
+
+  # Set figure size and attach robot for visualization
+  anim = ex.Animation(dimension=3, xlim=(-0.7, 0.7), ylim=(-0.7, 0.7), zlim=(0, 1.4))
+  anim.init()
+  anim.attach_robot(robot)
+
+  # Show the robot at its initial configuration
+  robot.update_kinematics(robot.q_init)
+  anim.update(0)
+
+The full example is in `/examples/main_iiwa7.py` of the `Exp[licit]-py repository <https://github.com/explicit-robotics/Explicit-py>`_.

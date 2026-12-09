@@ -13,11 +13,11 @@ of the parent class.
 
 
 Each robot class brings its kinematic and dynamic properties (e.g., axes of rotation, link lengths, masses, etc.). 
-Note that for *Exp[licit]-MATLAB*, all member functions also accept symbolic arguments. This feature is helpful for control methods that require an analytical 
+Note that for *Exp[licit]-MATLAB* and *Exp[licit]-py*, all member functions also accept symbolic arguments (in Python: SymPy symbols). This feature is helpful for control methods that require an analytical 
 formulation of the robot's equations of motion, e.g., adaptive control methods.
 
 Structure of Exp[licit]-MATLAB
-==================
+==============================
 
 While *Exp[licit]-MATLAB* supports various robots, we show here a Franka robot example (``main_franka.m``), which is inherited from the :class:`RobotPrimitives`-class. 
 The initialization is shown below:
@@ -75,8 +75,39 @@ e.g., MATLAB’s pre-built ``ode45.m``.
 	:align: center
 	:width: 800
 
+Structure of Exp[licit]-py
+==========================
+
+*Exp[licit]-py* has the same structure as *Exp[licit]-MATLAB*. The method names use Python's ``snake_case`` convention,
+e.g., :func:`get_forward_kinematics`, :func:`get_hybrid_jacobian`, :func:`get_mass_matrix`.
+The package ``explicit`` contains:
+
+* ``explicit.geometry``: the SO(3)/SE(3) helpers, e.g., ``exp_se3``, ``H_to_Adj`` and ``LW_mat``.
+* ``explicit.robots``: :class:`RobotPrimitive` and the robots ``DoublePendulum``, ``CartPole``, ``SnakeBot``, ``Franka``, ``iiwa7`` and ``iiwa14``.
+* ``explicit.Animation``: 2D/3D animation with Matplotlib, with optional video recording.
+* ``explicit.utils``: integrators and reference trajectories, e.g., ``symplectic_euler`` and ``circular_interp``.
+
+The Franka example from above reads:
+
+.. code-block:: python
+
+    import explicit as ex
+
+    robot = ex.Franka()
+    robot.init()
+
+    anim = ex.Animation(dimension=3, xlim=(-0.7, 0.7), ylim=(-0.7, 0.7), zlim=(0, 1.4))
+    anim.init()
+    anim.attach_robot(robot)
+
+    # inside the simulation loop
+    robot.update_kinematics(q)
+    anim.update(t)
+
+The impedance controller of ``main_franka.m`` is available as ``examples/main_franka_impedance.py``.
+
 Structure of Exp[licit]-C++
-==================
+===========================
 
 Currently, *Exp[licit]-cpp* supports one robot, the KUKA LBR iiwa 14. During the initialization, a robot object can be created,
 which is inherited from the :class:`RobotPrimitives`-class. The initialization is shown below:

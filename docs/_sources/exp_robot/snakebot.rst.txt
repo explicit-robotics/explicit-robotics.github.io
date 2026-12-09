@@ -59,7 +59,7 @@ is shown:
      - (0, :math:`-\sum_{i=1}^{n-1}l_i`, 0, 0, 0, 1)
 
 Example code
-=========
+============
 To construct a 5-DOF SnakeBot, run the following code:
 
 .. code-block:: MATLAB
@@ -86,6 +86,23 @@ The output figure should look like this:
 .. figure:: ../images/snake_bot_result.png
 	:align: center
 	:width: 400
+
+In *Exp[licit]-py*, the same robot is created with:
+
+.. code-block:: python
+
+  import numpy as np
+  import explicit as ex
+
+  # Construct a 5-DOF SnakeBot with unit masses and lengths
+  nq = 5
+  robot = ex.SnakeBot(nq, np.ones(nq), np.ones(nq))
+  robot.init()
+
+  # Attach the 5-DOF SnakeBot to animation for visualization
+  anim = ex.Animation(dimension=2, xlim=(-1.5, 6.5), ylim=(-4, 4))
+  anim.init()
+  anim.attach_robot(robot)
 
 ..
   Documentation

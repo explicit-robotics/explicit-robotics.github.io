@@ -10,12 +10,19 @@ Welcome to Exp[licit]-robotics!
 	:align: center
 	:width: 700
 
+.. note::
+
+   **New here?** Exp[licit] is now available in **Python** and in **MATLAB**.
+   Start with :doc:`exp_user/getting_started`, or try it in your browser with the
+   `Colab notebook <https://colab.research.google.com/github/explicit-robotics/Explicit-py/blob/main/notebooks/getting_started.ipynb>`_.
+
 ==================
 
 .. toctree::
    :maxdepth: 2
    :caption: User Documentation
 
+   exp_user/getting_started
    exp_user/introduction
    exp_user/installation
    exp_user/code_structure

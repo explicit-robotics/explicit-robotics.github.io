@@ -1,19 +1,21 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Code Structure &mdash; explicit-robotics v 1.0.0 documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-  <!--[if lt IE 9]>
-    <script src="../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=b824c822"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -42,10 +44,12 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">User Documentation</span></p>
 <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting Started (for Students)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Code Structure</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#structure-of-exp-licit-matlab">Structure of Exp[licit]-MATLAB</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#structure-of-exp-licit-py">Structure of Exp[licit]-py</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#structure-of-exp-licit-c">Structure of Exp[licit]-C++</a></li>
 </ul>
 </li>
@@ -90,16 +94,16 @@
            <div itemprop="articleBody">
              
   <section id="code-structure">
-<h1>Code Structure<a class="headerlink" href="#code-structure" title="Permalink to this heading"></a></h1>
+<h1>Code Structure<a class="headerlink" href="#code-structure" title="Link to this heading"></a></h1>
 <p>The core of the software is the <code class="xref mat mat-class docutils literal notranslate"><span class="pre">RobotPrimitives</span></code>-class, which is used as the parent class of the software.
 It provides the member functions, e.g., <code class="xref mat mat-func docutils literal notranslate"><span class="pre">getForwardKinematics()</span></code>, <code class="xref mat mat-func docutils literal notranslate"><span class="pre">getSpatialJacobian()</span></code>, <code class="xref mat mat-func docutils literal notranslate"><span class="pre">getHybridJacobian()</span></code>, <code class="xref mat mat-func docutils literal notranslate"><span class="pre">getBodyJacobian()</span></code>, <code class="xref mat mat-func docutils literal notranslate"><span class="pre">getMassMatrix()</span></code> for deriving the robot parameters.
 By inheriting the <code class="xref mat mat-class docutils literal notranslate"><span class="pre">RobotPrimitives</span></code>-class, a new robot class can be defined that shares the attributes and the member functions
 of the parent class.</p>
 <p>Each robot class brings its kinematic and dynamic properties (e.g., axes of rotation, link lengths, masses, etc.).
-Note that for <em>Exp[licit]-MATLAB</em>, all member functions also accept symbolic arguments. This feature is helpful for control methods that require an analytical
+Note that for <em>Exp[licit]-MATLAB</em> and <em>Exp[licit]-py</em>, all member functions also accept symbolic arguments (in Python: SymPy symbols). This feature is helpful for control methods that require an analytical
 formulation of the robot’s equations of motion, e.g., adaptive control methods.</p>
 <section id="structure-of-exp-licit-matlab">
-<h2>Structure of Exp[licit]-MATLAB<a class="headerlink" href="#structure-of-exp-licit-matlab" title="Permalink to this heading"></a></h2>
+<h2>Structure of Exp[licit]-MATLAB<a class="headerlink" href="#structure-of-exp-licit-matlab" title="Link to this heading"></a></h2>
 <p>While <em>Exp[licit]-MATLAB</em> supports various robots, we show here a Franka robot example (<code class="docutils literal notranslate"><span class="pre">main_franka.m</span></code>), which is inherited from the <code class="xref mat mat-class docutils literal notranslate"><span class="pre">RobotPrimitives</span></code>-class.
 The initialization is shown below:</p>
 <div class="highlight-MATLAB notranslate"><div class="highlight"><pre><span></span><span class="c">% Call Franka Robot</span>
@@ -110,7 +114,7 @@ The initialization is shown below:</p>
 <p>The <code class="xref mat mat-func docutils literal notranslate"><span class="pre">init()</span></code>-function initializes all Joint Twists and Generalized Mass Matrices for the initial configuration.
 For visualization, the robot object can be passed to a 2D or 3D-animation object:</p>
 <div class="highlight-MATLAB notranslate"><div class="highlight"><pre><span></span><span class="c">% Create animation</span>
-<span class="n">anim</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Animation</span><span class="p">(</span><span class="s">&#39;Dimension&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;xLim&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="mf">0.7</span><span class="p">,</span><span class="mf">0.7</span><span class="p">],</span><span class="w"> </span><span class="s">&#39;yLim&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="mf">0.7</span><span class="p">,</span><span class="mf">0.7</span><span class="p">],</span><span class="w"> </span><span class="s">&#39;zLim&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mf">1.4</span><span class="p">]);</span>
+<span class="n">anim</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Animation</span><span class="p">(</span><span class="s">'Dimension'</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="s">'xLim'</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="mf">0.7</span><span class="p">,</span><span class="mf">0.7</span><span class="p">],</span><span class="w"> </span><span class="s">'yLim'</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="mf">0.7</span><span class="p">,</span><span class="mf">0.7</span><span class="p">],</span><span class="w"> </span><span class="s">'zLim'</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mf">1.4</span><span class="p">]);</span>
 <span class="n">anim</span><span class="p">.</span><span class="n">init</span><span class="p">(</span><span class="w"> </span><span class="p">);</span>
 <span class="n">anim</span><span class="p">.</span><span class="n">attachRobot</span><span class="p">(</span><span class="w"> </span><span class="n">robot</span><span class="w"> </span><span class="p">)</span>
 </pre></div>
@@ -143,15 +147,44 @@ While (2) and (3) are generally user specific, we implemented a simple impedance
 (<code class="docutils literal notranslate"><span class="pre">main_franka.m</span></code>) that moves the end-effector around a circular trajectory. For the integration (4), any integrator can be used,
 e.g., MATLAB’s pre-built <code class="docutils literal notranslate"><span class="pre">ode45.m</span></code>.</p>
 <figure class="align-center">
-<a class="reference internal image-reference" href="../_images/ExAppl_Franka.png"><img alt="../_images/ExAppl_Franka.png" src="../_images/ExAppl_Franka.png" style="width: 800px;" /></a>
+<a class="reference internal image-reference" href="../_images/ExAppl_Franka.png"><img alt="../_images/ExAppl_Franka.png" src="../_images/ExAppl_Franka.png" width="800" />
+</a>
 </figure>
 </section>
+<section id="structure-of-exp-licit-py">
+<h2>Structure of Exp[licit]-py<a class="headerlink" href="#structure-of-exp-licit-py" title="Link to this heading"></a></h2>
+<p><em>Exp[licit]-py</em> has the same structure as <em>Exp[licit]-MATLAB</em>. The method names use Python’s <code class="docutils literal notranslate"><span class="pre">snake_case</span></code> convention,
+e.g., <code class="xref mat mat-func docutils literal notranslate"><span class="pre">get_forward_kinematics()</span></code>, <code class="xref mat mat-func docutils literal notranslate"><span class="pre">get_hybrid_jacobian()</span></code>, <code class="xref mat mat-func docutils literal notranslate"><span class="pre">get_mass_matrix()</span></code>.
+The package <code class="docutils literal notranslate"><span class="pre">explicit</span></code> contains:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">explicit.geometry</span></code>: the SO(3)/SE(3) helpers, e.g., <code class="docutils literal notranslate"><span class="pre">exp_se3</span></code>, <code class="docutils literal notranslate"><span class="pre">H_to_Adj</span></code> and <code class="docutils literal notranslate"><span class="pre">LW_mat</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">explicit.robots</span></code>: <code class="xref mat mat-class docutils literal notranslate"><span class="pre">RobotPrimitive</span></code> and the robots <code class="docutils literal notranslate"><span class="pre">DoublePendulum</span></code>, <code class="docutils literal notranslate"><span class="pre">CartPole</span></code>, <code class="docutils literal notranslate"><span class="pre">SnakeBot</span></code>, <code class="docutils literal notranslate"><span class="pre">Franka</span></code>, <code class="docutils literal notranslate"><span class="pre">iiwa7</span></code> and <code class="docutils literal notranslate"><span class="pre">iiwa14</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">explicit.Animation</span></code>: 2D/3D animation with Matplotlib, with optional video recording.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">explicit.utils</span></code>: integrators and reference trajectories, e.g., <code class="docutils literal notranslate"><span class="pre">symplectic_euler</span></code> and <code class="docutils literal notranslate"><span class="pre">circular_interp</span></code>.</p></li>
+</ul>
+<p>The Franka example from above reads:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">explicit</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ex</span>
+
+<span class="n">robot</span> <span class="o">=</span> <span class="n">ex</span><span class="o">.</span><span class="n">Franka</span><span class="p">()</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">init</span><span class="p">()</span>
+
+<span class="n">anim</span> <span class="o">=</span> <span class="n">ex</span><span class="o">.</span><span class="n">Animation</span><span class="p">(</span><span class="n">dimension</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">),</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">),</span> <span class="n">zlim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">1.4</span><span class="p">))</span>
+<span class="n">anim</span><span class="o">.</span><span class="n">init</span><span class="p">()</span>
+<span class="n">anim</span><span class="o">.</span><span class="n">attach_robot</span><span class="p">(</span><span class="n">robot</span><span class="p">)</span>
+
+<span class="c1"># inside the simulation loop</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">update_kinematics</span><span class="p">(</span><span class="n">q</span><span class="p">)</span>
+<span class="n">anim</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The impedance controller of <code class="docutils literal notranslate"><span class="pre">main_franka.m</span></code> is available as <code class="docutils literal notranslate"><span class="pre">examples/main_franka_impedance.py</span></code>.</p>
+</section>
 <section id="structure-of-exp-licit-c">
-<h2>Structure of Exp[licit]-C++<a class="headerlink" href="#structure-of-exp-licit-c" title="Permalink to this heading"></a></h2>
+<h2>Structure of Exp[licit]-C++<a class="headerlink" href="#structure-of-exp-licit-c" title="Link to this heading"></a></h2>
 <p>Currently, <em>Exp[licit]-cpp</em> supports one robot, the KUKA LBR iiwa 14. During the initialization, a robot object can be created,
 which is inherited from the <code class="xref mat mat-class docutils literal notranslate"><span class="pre">RobotPrimitives</span></code>-class. The initialization is shown below:</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// Use Explicit-cpp to create your robot</span>
-<span class="n">myLBR</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">iiwa14</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Trey&quot;</span><span class="p">);</span>
+<span class="n">myLBR</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">iiwa14</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s">"Trey"</span><span class="p">);</span>
 <span class="n">myLBR</span><span class="o">-&gt;</span><span class="n">init</span><span class="p">(</span><span class="w"> </span><span class="p">);</span>
 
 <span class="c1">// Current joint configuration</span>

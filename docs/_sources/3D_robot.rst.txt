@@ -1,7 +1,7 @@
 3D Spatial Robots
 ====================================
 
-The following 3D Spatial Robots can be used with *Exp[licit]-MATLAB*:
+The following 3D Spatial Robots can be used with *Exp[licit]-py* and *Exp[licit]-MATLAB*:
 
 .. toctree::
    :maxdepth: 1

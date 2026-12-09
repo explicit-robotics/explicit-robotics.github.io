@@ -46,7 +46,7 @@ is shown:
      - (:math:`-l_1`, 0, 0, 0, 0, 1)
 
 Example code
-=========
+============
 To construct the cart-pole robot, run the following code:
 
 .. code-block:: MATLAB
@@ -71,6 +71,21 @@ The output figure should look like this:
 .. figure:: ../images/double_pendulum_result.png
 	:align: center
 	:width: 400	
+
+In *Exp[licit]-py*, the same robot is created with:
+
+.. code-block:: python
+
+  import explicit as ex
+
+  # Construct the double-pendulum robot and initialize
+  robot = ex.DoublePendulum(m1=1, m2=1, l1=1, l2=1)
+  robot.init()
+
+  # Attach the double-pendulum robot to animation for visualization
+  anim = ex.Animation(dimension=2, xlim=(-1.5, 1.5), ylim=(-2.5, 0.5))
+  anim.init()
+  anim.attach_robot(robot)
 
 ..
   Documentation

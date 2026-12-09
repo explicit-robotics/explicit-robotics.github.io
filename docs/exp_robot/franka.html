@@ -1,20 +1,22 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Franka Emika &mdash; explicit-robotics v 1.0.0 documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-  <!--[if lt IE 9]>
-    <script src="../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=b824c822"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -43,6 +45,7 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">User Documentation</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../exp_user/getting_started.html">Getting Started (for Students)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../exp_user/introduction.html">Introduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../exp_user/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../exp_user/code_structure.html">Code Structure</a></li>
@@ -56,6 +59,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#initial-configuration-and-joint-parameters">Initial Configuration and Joint Parameters</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#inertia-tensor-of-each-linkage">Inertia Tensor of each Linkage</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#example-exp-licit-matlab">Example Exp[licit]-MATLAB</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#example-exp-licit-py">Example Exp[licit]-py</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="kuka_LBR_iiwa7.html">KUKA LBR iiwa 7</a></li>
@@ -99,23 +103,25 @@
            <div itemprop="articleBody">
              
   <section id="franka-emika">
-<h1>Franka Emika<a class="headerlink" href="#franka-emika" title="Permalink to this heading"></a></h1>
+<h1>Franka Emika<a class="headerlink" href="#franka-emika" title="Link to this heading"></a></h1>
 <p>The <a class="reference external" href="https://www.franka.de/">Franka Emika Robot</a> is a kinematically redundant robot with 7 DOF.
 The links and the fixed base of the robot are shown below.</p>
 <figure class="align-center">
-<a class="reference internal image-reference" href="../_images/franka_linkage.png"><img alt="../_images/franka_linkage.png" src="../_images/franka_linkage.png" style="width: 80%;" /></a>
+<a class="reference internal image-reference" href="../_images/franka_linkage.png"><img alt="../_images/franka_linkage.png" src="../_images/franka_linkage.png" style="width: 80%;" />
+</a>
 </figure>
 <section id="the-locations-of-center-of-mass-com">
-<h2>The Locations of Center of Mass (CoM)<a class="headerlink" href="#the-locations-of-center-of-mass-com" title="Permalink to this heading"></a></h2>
+<h2>The Locations of Center of Mass (CoM)<a class="headerlink" href="#the-locations-of-center-of-mass-com" title="Link to this heading"></a></h2>
 <p>The CoM locations of the 7 links are depicted below.</p>
 <figure class="align-center">
-<a class="reference internal image-reference" href="../_images/franka_linkages_w_COM.png"><img alt="../_images/franka_linkages_w_COM.png" src="../_images/franka_linkages_w_COM.png" style="width: 90%;" /></a>
+<a class="reference internal image-reference" href="../_images/franka_linkages_w_COM.png"><img alt="../_images/franka_linkages_w_COM.png" src="../_images/franka_linkages_w_COM.png" style="width: 90%;" />
+</a>
 </figure>
 <table class="docutils align-center">
 <colgroup>
-<col style="width: 27%" />
-<col style="width: 53%" />
-<col style="width: 20%" />
+<col style="width: 26.7%" />
+<col style="width: 53.3%" />
+<col style="width: 20.0%" />
 </colgroup>
 <thead>
 <tr class="row-odd"><th class="head"><p>Center of Mass</p></th>
@@ -159,19 +165,20 @@ The values are derived from Figure 4 in <a class="reference external" href="http
 The detailed derivation of these values are shown in <a class="reference external" href="../exp_others/franka_derivation.html">this post</a>.</p>
 </section>
 <section id="initial-configuration-and-joint-parameters">
-<h2>Initial Configuration and Joint Parameters<a class="headerlink" href="#initial-configuration-and-joint-parameters" title="Permalink to this heading"></a></h2>
+<h2>Initial Configuration and Joint Parameters<a class="headerlink" href="#initial-configuration-and-joint-parameters" title="Link to this heading"></a></h2>
 <p>Below, the robot in initial configuration with stationary coordinate frame <span class="math notranslate nohighlight">\(\{S\}\)</span> and origin <span class="math notranslate nohighlight">\(\{O\}\)</span>
 is shown:</p>
 <figure class="align-center">
-<a class="reference internal image-reference" href="../_images/franka_joint.png"><img alt="../_images/franka_joint.png" src="../_images/franka_joint.png" style="width: 80%;" /></a>
+<a class="reference internal image-reference" href="../_images/franka_joint.png"><img alt="../_images/franka_joint.png" src="../_images/franka_joint.png" style="width: 80%;" />
+</a>
 </figure>
 <table class="docutils align-center">
 <colgroup>
-<col style="width: 4%" />
-<col style="width: 16%" />
-<col style="width: 20%" />
-<col style="width: 10%" />
-<col style="width: 50%" />
+<col style="width: 4.0%" />
+<col style="width: 16.0%" />
+<col style="width: 20.0%" />
+<col style="width: 9.6%" />
+<col style="width: 50.4%" />
 </colgroup>
 <thead>
 <tr class="row-odd"><th class="head"><p>Joint</p></th>
@@ -229,17 +236,18 @@ is shown:</p>
 <p>Here, “Rev.”” stands for revolute joint.</p>
 </section>
 <section id="inertia-tensor-of-each-linkage">
-<h2>Inertia Tensor of each Linkage<a class="headerlink" href="#inertia-tensor-of-each-linkage" title="Permalink to this heading"></a></h2>
+<h2>Inertia Tensor of each Linkage<a class="headerlink" href="#inertia-tensor-of-each-linkage" title="Link to this heading"></a></h2>
 <p>Given axes <span class="math notranslate nohighlight">\(\hat{e}_x\)</span>, <span class="math notranslate nohighlight">\(\hat{e}_y\)</span>, <span class="math notranslate nohighlight">\(\hat{e}_z\)</span>, the inertia matrices of the
 links about the CoM, <span class="math notranslate nohighlight">\(I_i\)</span> are shown below:</p>
 <table class="docutils align-center">
 <colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
+<col style="width: 50.0%" />
+<col style="width: 50.0%" />
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><figure class="align-default">
-<a class="reference internal image-reference" href="../_images/franka_linkage1.png"><img alt="../_images/franka_linkage1.png" src="../_images/franka_linkage1.png" style="width: 100%;" /></a>
+<a class="reference internal image-reference" href="../_images/franka_linkage1.png"><img alt="../_images/franka_linkage1.png" src="../_images/franka_linkage1.png" style="width: 100%;" />
+</a>
 </figure>
 </td>
 <td><div class="math notranslate nohighlight">
@@ -254,12 +262,13 @@ links about the CoM, <span class="math notranslate nohighlight">\(I_i\)</span> a
 </table>
 <table class="docutils align-center">
 <colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
+<col style="width: 50.0%" />
+<col style="width: 50.0%" />
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><figure class="align-default">
-<a class="reference internal image-reference" href="../_images/franka_linkage2.png"><img alt="../_images/franka_linkage2.png" src="../_images/franka_linkage2.png" style="width: 100%;" /></a>
+<a class="reference internal image-reference" href="../_images/franka_linkage2.png"><img alt="../_images/franka_linkage2.png" src="../_images/franka_linkage2.png" style="width: 100%;" />
+</a>
 </figure>
 </td>
 <td><div class="math notranslate nohighlight">
@@ -274,12 +283,13 @@ links about the CoM, <span class="math notranslate nohighlight">\(I_i\)</span> a
 </table>
 <table class="docutils align-center">
 <colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
+<col style="width: 50.0%" />
+<col style="width: 50.0%" />
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><figure class="align-default">
-<a class="reference internal image-reference" href="../_images/franka_linkage3.png"><img alt="../_images/franka_linkage3.png" src="../_images/franka_linkage3.png" style="width: 100%;" /></a>
+<a class="reference internal image-reference" href="../_images/franka_linkage3.png"><img alt="../_images/franka_linkage3.png" src="../_images/franka_linkage3.png" style="width: 100%;" />
+</a>
 </figure>
 </td>
 <td><div class="math notranslate nohighlight">
@@ -294,12 +304,13 @@ links about the CoM, <span class="math notranslate nohighlight">\(I_i\)</span> a
 </table>
 <table class="docutils align-center">
 <colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
+<col style="width: 50.0%" />
+<col style="width: 50.0%" />
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><figure class="align-default">
-<a class="reference internal image-reference" href="../_images/franka_linkage4.png"><img alt="../_images/franka_linkage4.png" src="../_images/franka_linkage4.png" style="width: 100%;" /></a>
+<a class="reference internal image-reference" href="../_images/franka_linkage4.png"><img alt="../_images/franka_linkage4.png" src="../_images/franka_linkage4.png" style="width: 100%;" />
+</a>
 </figure>
 </td>
 <td><div class="math notranslate nohighlight">
@@ -314,12 +325,13 @@ links about the CoM, <span class="math notranslate nohighlight">\(I_i\)</span> a
 </table>
 <table class="docutils align-center">
 <colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
+<col style="width: 50.0%" />
+<col style="width: 50.0%" />
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><figure class="align-default">
-<a class="reference internal image-reference" href="../_images/franka_linkage5.png"><img alt="../_images/franka_linkage5.png" src="../_images/franka_linkage5.png" style="width: 100%;" /></a>
+<a class="reference internal image-reference" href="../_images/franka_linkage5.png"><img alt="../_images/franka_linkage5.png" src="../_images/franka_linkage5.png" style="width: 100%;" />
+</a>
 </figure>
 </td>
 <td><div class="math notranslate nohighlight">
@@ -334,12 +346,13 @@ links about the CoM, <span class="math notranslate nohighlight">\(I_i\)</span> a
 </table>
 <table class="docutils align-center">
 <colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
+<col style="width: 50.0%" />
+<col style="width: 50.0%" />
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><figure class="align-default">
-<a class="reference internal image-reference" href="../_images/franka_linkage6.png"><img alt="../_images/franka_linkage6.png" src="../_images/franka_linkage6.png" style="width: 100%;" /></a>
+<a class="reference internal image-reference" href="../_images/franka_linkage6.png"><img alt="../_images/franka_linkage6.png" src="../_images/franka_linkage6.png" style="width: 100%;" />
+</a>
 </figure>
 </td>
 <td><div class="math notranslate nohighlight">
@@ -354,12 +367,13 @@ links about the CoM, <span class="math notranslate nohighlight">\(I_i\)</span> a
 </table>
 <table class="docutils align-center">
 <colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
+<col style="width: 50.0%" />
+<col style="width: 50.0%" />
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><figure class="align-default">
-<a class="reference internal image-reference" href="../_images/franka_linkage7.png"><img alt="../_images/franka_linkage7.png" src="../_images/franka_linkage7.png" style="width: 100%;" /></a>
+<a class="reference internal image-reference" href="../_images/franka_linkage7.png"><img alt="../_images/franka_linkage7.png" src="../_images/franka_linkage7.png" style="width: 100%;" />
+</a>
 </figure>
 </td>
 <td><div class="math notranslate nohighlight">
@@ -376,23 +390,45 @@ links about the CoM, <span class="math notranslate nohighlight">\(I_i\)</span> a
 The detailed derivation of these values are shown in <a class="reference external" href="../exp_others/franka_derivation.html">this post</a>.</p>
 </section>
 <section id="example-exp-licit-matlab">
-<h2>Example Exp[licit]-MATLAB<a class="headerlink" href="#example-exp-licit-matlab" title="Permalink to this heading"></a></h2>
+<h2>Example Exp[licit]-MATLAB<a class="headerlink" href="#example-exp-licit-matlab" title="Link to this heading"></a></h2>
 <p>To construct a Franka robot in <em>Exp[licit]</em>-MATLAB, run the following code:</p>
 <div class="highlight-MATLAB notranslate"><div class="highlight"><pre><span></span><span class="c">% Construct Franka object, with high visual quality</span>
 <span class="n">robot</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">franka</span><span class="p">(</span><span class="w">  </span><span class="p">);</span>
 <span class="n">robot</span><span class="p">.</span><span class="n">init</span><span class="p">(</span><span class="w"> </span><span class="p">);</span>
 
 <span class="c">% Set figure size and attach robot for visualization</span>
-<span class="n">anim</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Animation</span><span class="p">(</span><span class="w"> </span><span class="s">&#39;Dimension&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;xLim&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="mf">0.7</span><span class="p">,</span><span class="mf">0.7</span><span class="p">],</span><span class="w"> </span><span class="s">&#39;yLim&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="mf">0.7</span><span class="p">,</span><span class="mf">0.7</span><span class="p">],</span><span class="w"> </span><span class="s">&#39;zLim&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mf">1.4</span><span class="p">]</span><span class="w"> </span><span class="p">);</span>
+<span class="n">anim</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Animation</span><span class="p">(</span><span class="w"> </span><span class="s">'Dimension'</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="s">'xLim'</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="mf">0.7</span><span class="p">,</span><span class="mf">0.7</span><span class="p">],</span><span class="w"> </span><span class="s">'yLim'</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="mf">0.7</span><span class="p">,</span><span class="mf">0.7</span><span class="p">],</span><span class="w"> </span><span class="s">'zLim'</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mf">1.4</span><span class="p">]</span><span class="w"> </span><span class="p">);</span>
 <span class="n">anim</span><span class="p">.</span><span class="n">init</span><span class="p">(</span><span class="w"> </span><span class="p">);</span>
 <span class="n">anim</span><span class="p">.</span><span class="n">attachRobot</span><span class="p">(</span><span class="w"> </span><span class="n">robot</span><span class="w"> </span><span class="p">)</span>
 </pre></div>
 </div>
 <p>The output figure should look like this:</p>
 <figure class="align-center">
-<a class="reference internal image-reference" href="../_images/franka_result.png"><img alt="../_images/franka_result.png" src="../_images/franka_result.png" style="width: 600px;" /></a>
+<a class="reference internal image-reference" href="../_images/franka_result.png"><img alt="../_images/franka_result.png" src="../_images/franka_result.png" width="600" />
+</a>
 </figure>
-<p>An example application for the Franka robot can be found under <cite>/examples/main_franka.m</cite>.</p>
+<p>An example application for the Franka robot can be found under <cite>/examples/main_franka.m</cite>; an impedance controller is in <cite>/examples/main_franka_IC.m</cite>.</p>
+</section>
+<section id="example-exp-licit-py">
+<h2>Example Exp[licit]-py<a class="headerlink" href="#example-exp-licit-py" title="Link to this heading"></a></h2>
+<p>To construct the same robot in <em>Exp[licit]</em>-py, run the following code:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">explicit</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ex</span>
+
+<span class="c1"># Construct the robot object, with high visual quality ("low" draws faster)</span>
+<span class="n">robot</span> <span class="o">=</span> <span class="n">ex</span><span class="o">.</span><span class="n">Franka</span><span class="p">(</span><span class="n">quality</span><span class="o">=</span><span class="s2">"high"</span><span class="p">)</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">init</span><span class="p">()</span>
+
+<span class="c1"># Set figure size and attach robot for visualization</span>
+<span class="n">anim</span> <span class="o">=</span> <span class="n">ex</span><span class="o">.</span><span class="n">Animation</span><span class="p">(</span><span class="n">dimension</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">),</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">),</span> <span class="n">zlim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">1.4</span><span class="p">))</span>
+<span class="n">anim</span><span class="o">.</span><span class="n">init</span><span class="p">()</span>
+<span class="n">anim</span><span class="o">.</span><span class="n">attach_robot</span><span class="p">(</span><span class="n">robot</span><span class="p">)</span>
+
+<span class="c1"># Show the robot at its initial configuration</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">update_kinematics</span><span class="p">(</span><span class="n">robot</span><span class="o">.</span><span class="n">q_init</span><span class="p">)</span>
+<span class="n">anim</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The full example is in <cite>/examples/main_franka.py</cite> of the <a class="reference external" href="https://github.com/explicit-robotics/Explicit-py">Exp[licit]-py repository</a>.</p>
 </section>
 </section>
 

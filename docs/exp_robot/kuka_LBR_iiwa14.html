@@ -1,19 +1,21 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KUKA LBR iiwa 14 &mdash; explicit-robotics v 1.0.0 documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-  <!--[if lt IE 9]>
-    <script src="../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=b824c822"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -42,6 +44,7 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">User Documentation</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../exp_user/getting_started.html">Getting Started (for Students)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../exp_user/introduction.html">Introduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../exp_user/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../exp_user/code_structure.html">Code Structure</a></li>
@@ -54,6 +57,7 @@
 <li class="toctree-l2"><a class="reference internal" href="kuka_LBR_iiwa7.html">KUKA LBR iiwa 7</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">KUKA LBR iiwa 14</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#example-exp-licit-matlab">Example Exp[licit]-MATLAB</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#example-exp-licit-py">Example Exp[licit]-py</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#example-exp-licit-fri">Example Exp[licit]-FRI</a></li>
 </ul>
 </li>
@@ -96,36 +100,59 @@
            <div itemprop="articleBody">
              
   <section id="kuka-lbr-iiwa-14">
-<h1>KUKA LBR iiwa 14<a class="headerlink" href="#kuka-lbr-iiwa-14" title="Permalink to this heading"></a></h1>
+<h1>KUKA LBR iiwa 14<a class="headerlink" href="#kuka-lbr-iiwa-14" title="Link to this heading"></a></h1>
 <p>The <a class="reference external" href="https://www.kuka.com/en-us/products/robotics-systems/industrial-robots/lbr-iiwa">KUKA LBR iiwa 14</a> is a kinematically redundant robot with 7 DOF. The links and the fixed base of the robot are shown below.</p>
 <p>The links and the fixed basis of the robot are shown below:</p>
 <figure class="align-center">
-<a class="reference internal image-reference" href="../_images/LBR_iiwa14_Linkage.png"><img alt="../_images/LBR_iiwa14_Linkage.png" src="../_images/LBR_iiwa14_Linkage.png" style="width: 90%;" /></a>
+<a class="reference internal image-reference" href="../_images/LBR_iiwa14_Linkage.png"><img alt="../_images/LBR_iiwa14_Linkage.png" src="../_images/LBR_iiwa14_Linkage.png" style="width: 90%;" />
+</a>
 </figure>
 <section id="example-exp-licit-matlab">
-<h2>Example Exp[licit]-MATLAB<a class="headerlink" href="#example-exp-licit-matlab" title="Permalink to this heading"></a></h2>
+<h2>Example Exp[licit]-MATLAB<a class="headerlink" href="#example-exp-licit-matlab" title="Link to this heading"></a></h2>
 <p>To construct a KUKA LBR iiwa 14 in <em>Exp[licit]</em>-MATLAB, run the following code:</p>
 <div class="highlight-MATLAB notranslate"><div class="highlight"><pre><span></span><span class="c">% Construct Kuka object, with high visual quality</span>
-<span class="n">robot</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">iiwa14</span><span class="p">(</span><span class="w"> </span><span class="s">&#39;high&#39;</span><span class="w"> </span><span class="p">);</span>
+<span class="n">robot</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">iiwa14</span><span class="p">(</span><span class="w"> </span><span class="s">'high'</span><span class="w"> </span><span class="p">);</span>
 <span class="n">robot</span><span class="p">.</span><span class="n">init</span><span class="p">(</span><span class="w"> </span><span class="p">);</span>
 
 <span class="c">% Set figure size and attach robot for visualization</span>
-<span class="n">anim</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Animation</span><span class="p">(</span><span class="w"> </span><span class="s">&#39;Dimension&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;xLim&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="mf">0.7</span><span class="p">,</span><span class="mf">0.7</span><span class="p">],</span><span class="w"> </span><span class="s">&#39;yLim&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="mf">0.7</span><span class="p">,</span><span class="mf">0.7</span><span class="p">],</span><span class="w"> </span><span class="s">&#39;zLim&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mf">1.4</span><span class="p">]</span><span class="w"> </span><span class="p">);</span>
+<span class="n">anim</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Animation</span><span class="p">(</span><span class="w"> </span><span class="s">'Dimension'</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="s">'xLim'</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="mf">0.7</span><span class="p">,</span><span class="mf">0.7</span><span class="p">],</span><span class="w"> </span><span class="s">'yLim'</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="mf">0.7</span><span class="p">,</span><span class="mf">0.7</span><span class="p">],</span><span class="w"> </span><span class="s">'zLim'</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mf">1.4</span><span class="p">]</span><span class="w"> </span><span class="p">);</span>
 <span class="n">anim</span><span class="p">.</span><span class="n">init</span><span class="p">(</span><span class="w"> </span><span class="p">);</span>
 <span class="n">anim</span><span class="p">.</span><span class="n">attachRobot</span><span class="p">(</span><span class="w"> </span><span class="n">robot</span><span class="w"> </span><span class="p">)</span>
 </pre></div>
 </div>
 <p>The output figure should look like this:</p>
 <figure class="align-center">
-<a class="reference internal image-reference" href="../_images/LBR_iiwa7_result_view2.png"><img alt="../_images/LBR_iiwa7_result_view2.png" src="../_images/LBR_iiwa7_result_view2.png" style="width: 600px;" /></a>
+<a class="reference internal image-reference" href="../_images/LBR_iiwa14_result_view2.png"><img alt="../_images/LBR_iiwa14_result_view2.png" src="../_images/LBR_iiwa14_result_view2.png" width="600" />
+</a>
 </figure>
 <p>An example application for the KUKA LBR iiwa 14 can be found under <cite>/examples/main_iiwa14.m</cite>.</p>
 </section>
+<section id="example-exp-licit-py">
+<h2>Example Exp[licit]-py<a class="headerlink" href="#example-exp-licit-py" title="Link to this heading"></a></h2>
+<p>To construct the same robot in <em>Exp[licit]</em>-py, run the following code:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">explicit</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ex</span>
+
+<span class="c1"># Construct the robot object, with high visual quality ("low" draws faster)</span>
+<span class="n">robot</span> <span class="o">=</span> <span class="n">ex</span><span class="o">.</span><span class="n">iiwa14</span><span class="p">(</span><span class="n">quality</span><span class="o">=</span><span class="s2">"high"</span><span class="p">)</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">init</span><span class="p">()</span>
+
+<span class="c1"># Set figure size and attach robot for visualization</span>
+<span class="n">anim</span> <span class="o">=</span> <span class="n">ex</span><span class="o">.</span><span class="n">Animation</span><span class="p">(</span><span class="n">dimension</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">),</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">),</span> <span class="n">zlim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">1.4</span><span class="p">))</span>
+<span class="n">anim</span><span class="o">.</span><span class="n">init</span><span class="p">()</span>
+<span class="n">anim</span><span class="o">.</span><span class="n">attach_robot</span><span class="p">(</span><span class="n">robot</span><span class="p">)</span>
+
+<span class="c1"># Show the robot at its initial configuration</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">update_kinematics</span><span class="p">(</span><span class="n">robot</span><span class="o">.</span><span class="n">q_init</span><span class="p">)</span>
+<span class="n">anim</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The full example is in <cite>/examples/main_iiwa14.py</cite> of the <a class="reference external" href="https://github.com/explicit-robotics/Explicit-py">Exp[licit]-py repository</a>.</p>
+</section>
 <section id="example-exp-licit-fri">
-<h2>Example Exp[licit]-FRI<a class="headerlink" href="#example-exp-licit-fri" title="Permalink to this heading"></a></h2>
+<h2>Example Exp[licit]-FRI<a class="headerlink" href="#example-exp-licit-fri" title="Link to this heading"></a></h2>
 <p>To construct a KUKA LBR iiwa 14 in the Client Application of FRI (C++), run the following code in the constructor of <code class="docutils literal notranslate"><span class="pre">MyLBRClient</span></code>.</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// Use Explicit-cpp to create your robot</span>
-<span class="n">myLBR</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">iiwa14</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Trey&quot;</span><span class="p">);</span>
+<span class="n">myLBR</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">iiwa14</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s">"Trey"</span><span class="p">);</span>
 <span class="n">myLBR</span><span class="o">-&gt;</span><span class="n">init</span><span class="p">(</span><span class="w"> </span><span class="p">);</span>
 
 <span class="c1">// Current joint configuration</span>

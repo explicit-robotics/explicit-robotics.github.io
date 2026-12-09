@@ -45,7 +45,7 @@ is shown:
      - (0, 0, 0, 0, 0, 1)
 
 Example code
-=========
+============
 To construct the cart-pole robot, run the following code:
 
 .. code-block:: MATLAB
@@ -70,6 +70,21 @@ The output figure should look like this:
 	:align: center
 	:width: 400	
 
+
+In *Exp[licit]-py*, the same robot is created with:
+
+.. code-block:: python
+
+  import explicit as ex
+
+  # Construct the cart-pole robot (masses mc, mp and pole length lp) and initialize
+  robot = ex.CartPole(mc=1, mp=1, lp=1)
+  robot.init()
+
+  # Attach the cart-pole robot to animation for visualization
+  anim = ex.Animation(dimension=2, xlim=(-1.5, 1.5), ylim=(-1.5, 1.5))
+  anim.init()
+  anim.attach_robot(robot)
 
 ..
   Documentation

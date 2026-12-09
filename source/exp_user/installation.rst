@@ -23,12 +23,41 @@ Run the ``setup.m`` script to include all subfolders. You can also run the follo
 
 	setup
 
-If the following line appeares in your command window, you are all set! 
+If the following line appears in your command window, you are all set! 
 
 .. code-block:: MATLAB
 
  	'EXPlicit (c) Moses C. Nah & Johannes Lachner 2022-2023, https://explicit-robotics.github.io'
 
+
+Explicit-py
+================
+*Exp[licit]-py* needs Python 3.9 or newer. It depends only on `NumPy`_ and `Matplotlib`_.
+`SymPy`_ is optional and is only needed for symbolic derivations.
+
+To clone our `Exp[licit]-py repository`_ and install it, run:
+
+.. code-block:: 
+
+	git clone https://github.com/explicit-robotics/Explicit-py.git [SET_UP_YOUR_DIRECTORY]
+	cd [SET_UP_YOUR_DIRECTORY]
+	pip install -e ".[symbolic]"
+
+You can also install it directly, without cloning:
+
+.. code-block:: 
+
+	pip install "explicit-robotics @ git+https://github.com/explicit-robotics/Explicit-py"
+
+To check the installation, run an example. A window with a swinging double pendulum should open:
+
+.. code-block:: 
+
+	python examples/main_double_pendulum.py
+
+To use *Exp[licit]-py* without installing anything, open the
+`getting-started notebook in Google Colab`_.
+The test suite (``pip install -e ".[dev]"`` and then ``pytest``) compares all results with *Exp[licit]-MATLAB*.
 
 Explicit-C++
 ==================
@@ -84,13 +113,14 @@ If the provided lib-file under 'myFRIClient/lib' doesn't work, please refer to t
 To get started with FRI (C++), we provide a "basic application." 
 While any IDE can be used, you can run the application by opening the CMAKE-file under 'basic_app/src' with  `Qt-Creator`_.
 
-Explicit-py (TBA)
-=================
-TBA
-
 
 
 .. _`MATLAB`: https://www.mathworks.com/
+.. _`NumPy`: https://numpy.org/
+.. _`Matplotlib`: https://matplotlib.org/
+.. _`SymPy`: https://www.sympy.org/
+.. _`Exp[licit]-py repository`: https://github.com/explicit-robotics/Explicit-py
+.. _`getting-started notebook in Google Colab`: https://colab.research.google.com/github/explicit-robotics/Explicit-py/blob/main/notebooks/getting_started.ipynb
 .. _`Exp[licit]-MATLAB repository`: https://github.com/explicit-robotics/Explicit-MATLAB
 .. _`Exp[licit]-C++ repository`: https://github.com/explicit-robotics/Explicit-cpp
 .. _`Eigen version 3.4.0`: https://gitlab.com/libeigen/eigen/-/releases/3.4.0

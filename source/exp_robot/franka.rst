@@ -12,7 +12,7 @@ The links and the fixed base of the robot are shown below.
 	:width: 80%
 
 The Locations of Center of Mass (CoM) 
-=================================
+=====================================
 The CoM locations of the 7 links are depicted below.
 
 .. figure:: ../images/franka_linkages_w_COM.png
@@ -220,7 +220,7 @@ The values are derived from Figure 4 of `this reference`_.
 The detailed derivation of these values are shown in `this post`_.
 
 Example Exp[licit]-MATLAB
-=========
+=========================
 To construct a Franka robot in *Exp[licit]*-MATLAB, run the following code:
 
 .. code-block:: MATLAB
@@ -240,7 +240,30 @@ The output figure should look like this:
 	:align: center
 	:width: 600	  
 
-An example application for the Franka robot can be found under `/examples/main_franka.m`.
+An example application for the Franka robot can be found under `/examples/main_franka.m`; an impedance controller is in `/examples/main_franka_IC.m`.
+
+Example Exp[licit]-py
+=====================
+To construct the same robot in *Exp[licit]*-py, run the following code:
+
+.. code-block:: python
+
+  import explicit as ex
+
+  # Construct the robot object, with high visual quality ("low" draws faster)
+  robot = ex.Franka(quality="high")
+  robot.init()
+
+  # Set figure size and attach robot for visualization
+  anim = ex.Animation(dimension=3, xlim=(-0.7, 0.7), ylim=(-0.7, 0.7), zlim=(0, 1.4))
+  anim.init()
+  anim.attach_robot(robot)
+
+  # Show the robot at its initial configuration
+  robot.update_kinematics(robot.q_init)
+  anim.update(0)
+
+The full example is in `/examples/main_franka.py` of the `Exp[licit]-py repository <https://github.com/explicit-robotics/Explicit-py>`_.
 
 .. _`this reference`: https://ieeexplore.ieee.org/document/9561425
 .. _`this post`: ../exp_others/franka_derivation.html

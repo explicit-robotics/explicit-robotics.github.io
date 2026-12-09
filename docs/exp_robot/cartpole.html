@@ -1,20 +1,22 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cart-Pole &mdash; explicit-robotics v 1.0.0 documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-  <!--[if lt IE 9]>
-    <script src="../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=b824c822"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -43,6 +45,7 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">User Documentation</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../exp_user/getting_started.html">Getting Started (for Students)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../exp_user/introduction.html">Introduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../exp_user/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../exp_user/code_structure.html">Code Structure</a></li>
@@ -97,10 +100,11 @@
            <div itemprop="articleBody">
              
   <section id="cart-pole">
-<h1>Cart-Pole<a class="headerlink" href="#cart-pole" title="Permalink to this heading"></a></h1>
+<h1>Cart-Pole<a class="headerlink" href="#cart-pole" title="Link to this heading"></a></h1>
 <p>Cart-Pole robot is one frequently used example in academia. The geometric and inertial parameters are shown below:</p>
 <figure class="align-center">
-<a class="reference internal image-reference" href="../_images/cart_pole_inertia.png"><img alt="../_images/cart_pole_inertia.png" src="../_images/cart_pole_inertia.png" style="width: 400px;" /></a>
+<a class="reference internal image-reference" href="../_images/cart_pole_inertia.png"><img alt="../_images/cart_pole_inertia.png" src="../_images/cart_pole_inertia.png" width="400" />
+</a>
 </figure>
 <ul class="simple">
 <li><p>A cart with point mass <span class="math notranslate nohighlight">\(m_c\)</span>.</p></li>
@@ -109,19 +113,20 @@
 <p>Note that the system consists of point masses, i.e., the center of mass of each link is identical to the position of the mass.
 Moreover, the moment of inertia about the center of mass can be neglected.</p>
 <section id="initial-configuration-and-joint-parameters">
-<h2>Initial Configuration and Joint Parameters<a class="headerlink" href="#initial-configuration-and-joint-parameters" title="Permalink to this heading"></a></h2>
+<h2>Initial Configuration and Joint Parameters<a class="headerlink" href="#initial-configuration-and-joint-parameters" title="Link to this heading"></a></h2>
 <p>Below, the robot in initial configuration with stationary coordinate frame <span class="math notranslate nohighlight">\(\{S\}\)</span> and origin <span class="math notranslate nohighlight">\(\{O\}\)</span>
 is shown:</p>
 <figure class="align-center">
-<a class="reference internal image-reference" href="../_images/cart_pole_joint.png"><img alt="../_images/cart_pole_joint.png" src="../_images/cart_pole_joint.png" style="width: 400px;" /></a>
+<a class="reference internal image-reference" href="../_images/cart_pole_joint.png"><img alt="../_images/cart_pole_joint.png" src="../_images/cart_pole_joint.png" width="400" />
+</a>
 </figure>
 <table class="docutils align-center">
 <colgroup>
-<col style="width: 16%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 24%" />
+<col style="width: 16.0%" />
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+<col style="width: 24.0%" />
 </colgroup>
 <thead>
 <tr class="row-odd"><th class="head"><p>Joint</p></th>
@@ -148,7 +153,7 @@ is shown:</p>
 </table>
 </section>
 <section id="example-code">
-<h2>Example code<a class="headerlink" href="#example-code" title="Permalink to this heading"></a></h2>
+<h2>Example code<a class="headerlink" href="#example-code" title="Link to this heading"></a></h2>
 <p>To construct the cart-pole robot, run the following code:</p>
 <div class="highlight-MATLAB notranslate"><div class="highlight"><pre><span></span><span class="c">% Geometric and Inertial Parameters of the cart-pole robot</span>
 <span class="n">mc</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">               </span><span class="c">% The mass of the cart</span>
@@ -160,15 +165,29 @@ is shown:</p>
 <span class="n">robot</span><span class="p">.</span><span class="n">init</span><span class="p">(</span><span class="w"> </span><span class="p">)</span>
 
 <span class="c">% Attach the cart-pole robot to animation for visualization</span>
-<span class="n">anim</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Animation</span><span class="p">(</span><span class="w"> </span><span class="s">&#39;Dimension&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;xLim&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="mf">1.5</span><span class="p">,</span><span class="mf">1.5</span><span class="p">],</span><span class="w"> </span><span class="s">&#39;yLim&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="mf">1.5</span><span class="p">,</span><span class="mf">1.5</span><span class="p">]);</span>
+<span class="n">anim</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Animation</span><span class="p">(</span><span class="w"> </span><span class="s">'Dimension'</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="s">'xLim'</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="mf">1.5</span><span class="p">,</span><span class="mf">1.5</span><span class="p">],</span><span class="w"> </span><span class="s">'yLim'</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="mf">1.5</span><span class="p">,</span><span class="mf">1.5</span><span class="p">]);</span>
 <span class="n">anim</span><span class="p">.</span><span class="n">init</span><span class="p">(</span><span class="w"> </span><span class="p">)</span>
 <span class="n">anim</span><span class="p">.</span><span class="n">attachRobot</span><span class="p">(</span><span class="w"> </span><span class="n">robot</span><span class="w"> </span><span class="p">)</span>
 </pre></div>
 </div>
 <p>The output figure should look like this:</p>
 <figure class="align-center">
-<a class="reference internal image-reference" href="../_images/cart_pole_result.png"><img alt="../_images/cart_pole_result.png" src="../_images/cart_pole_result.png" style="width: 400px;" /></a>
+<a class="reference internal image-reference" href="../_images/cart_pole_result.png"><img alt="../_images/cart_pole_result.png" src="../_images/cart_pole_result.png" width="400" />
+</a>
 </figure>
+<p>In <em>Exp[licit]-py</em>, the same robot is created with:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">explicit</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ex</span>
+
+<span class="c1"># Construct the cart-pole robot (masses mc, mp and pole length lp) and initialize</span>
+<span class="n">robot</span> <span class="o">=</span> <span class="n">ex</span><span class="o">.</span><span class="n">CartPole</span><span class="p">(</span><span class="n">mc</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">mp</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">lp</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">init</span><span class="p">()</span>
+
+<span class="c1"># Attach the cart-pole robot to animation for visualization</span>
+<span class="n">anim</span> <span class="o">=</span> <span class="n">ex</span><span class="o">.</span><span class="n">Animation</span><span class="p">(</span><span class="n">dimension</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">1.5</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">),</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">1.5</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">))</span>
+<span class="n">anim</span><span class="o">.</span><span class="n">init</span><span class="p">()</span>
+<span class="n">anim</span><span class="o">.</span><span class="n">attach_robot</span><span class="p">(</span><span class="n">robot</span><span class="p">)</span>
+</pre></div>
+</div>
 </section>
 </section>
 
